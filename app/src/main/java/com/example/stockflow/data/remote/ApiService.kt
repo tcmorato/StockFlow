@@ -1,6 +1,7 @@
 package com.example.stockflow.data.remote
 
 import com.example.stockflow.data.remote.model.CadastrarProdutoRequest
+import com.example.stockflow.data.remote.model.CadastrarUsuarioRequest
 import com.example.stockflow.data.remote.model.CategoriaRequest
 import com.example.stockflow.data.remote.model.CategoriaResponse
 import com.example.stockflow.data.remote.model.FornecedorRequest
@@ -21,11 +22,16 @@ import retrofit2.http.Query
 
 interface ApiService {
 
-    //login
+    //usuarios
     @POST("login.php")
     suspend fun login(
         @Body dados: LoginRequest
     ): LoginResponse
+
+    @POST("cadastrar_usuario.php")
+    suspend fun cadastrarUsuario(
+        @Body dados: CadastrarUsuarioRequest
+    ): Response<OperacaoResponse>
 
     //produtos
     @GET("listar_produtos.php")

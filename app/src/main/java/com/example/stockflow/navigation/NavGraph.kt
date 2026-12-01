@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.stockflow.ui.screens.cadastro.CadastroScreen
 import com.example.stockflow.ui.screens.categorias.CategoriasScreen
 import com.example.stockflow.ui.screens.configuracoes.ConfiguracoesScreen
 import com.example.stockflow.ui.screens.fornecedores.FornecedoresScreen
@@ -39,6 +40,21 @@ fun NavGraph() {
 
                         launchSingleTop = true
                     }
+                },
+                onIrParaCadastro = {
+                    navController.navigate("cadastro")
+                }
+            )
+        }
+
+        composable("cadastro") {
+
+            CadastroScreen(
+                onCadastroConcluido = {
+                    navController.popBackStack()
+                },
+                onVoltarLogin = {
+                    navController.popBackStack()
                 }
             )
         }

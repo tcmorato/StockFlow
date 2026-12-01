@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -100,9 +99,7 @@ fun HomeScreen(
         ) {
 
             item {
-
                 Column {
-
                     Text(
                         text = "Olá, $nomeUsuario!",
                         style = MaterialTheme.typography.headlineMedium,
@@ -118,36 +115,6 @@ fun HomeScreen(
             }
 
             item {
-
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor =
-                            MaterialTheme.colorScheme.primaryContainer
-                    )
-                ) {
-
-                    Column(
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-
-                        Text(
-                            text = "Sessão iniciada",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-
-                        Spacer(modifier = Modifier.height(6.dp))
-
-                        Text("Usuário: $nomeUsuario")
-
-                        Text("ID: $usuarioId")
-                    }
-                }
-            }
-
-            item {
-
                 Text(
                     text = "Módulos do sistema",
                     style = MaterialTheme.typography.titleLarge,
@@ -156,18 +123,15 @@ fun HomeScreen(
             }
 
             items(modulos) { modulo ->
-
                 Card(
                     modifier = Modifier.fillMaxWidth()
                 ) {
-
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-
                         Icon(
                             imageVector = modulo.icone,
                             contentDescription = modulo.nome,
@@ -179,7 +143,6 @@ fun HomeScreen(
                                 .weight(1f)
                                 .padding(start = 12.dp)
                         ) {
-
                             Text(
                                 text = modulo.nome,
                                 fontWeight = FontWeight.Bold,
@@ -203,7 +166,6 @@ fun HomeScreen(
                                 }
                             }
                         ) {
-
                             Text("Abrir")
                         }
                     }
@@ -211,12 +173,10 @@ fun HomeScreen(
             }
 
             item {
-
                 Button(
                     onClick = onLogout,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-
                     Icon(
                         imageVector = Icons.Default.Logout,
                         contentDescription = "Sair"
