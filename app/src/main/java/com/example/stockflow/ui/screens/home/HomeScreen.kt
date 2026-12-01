@@ -16,8 +16,8 @@ import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Logout
-import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -25,19 +25,14 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 
 data class Modulo(
     val nome: String,
@@ -51,14 +46,12 @@ fun HomeScreen(
     nomeUsuario: String,
     usuarioId: Int,
     onOpenProdutos: () -> Unit,
+    onOpenCategorias: () -> Unit,
+    onOpenFornecedores: () -> Unit,
+    onOpenMovimentacoes: () -> Unit,
+    onOpenConfiguracoes: () -> Unit,
     onLogout: () -> Unit
 ) {
-
-    val snackbarHostState = remember {
-        SnackbarHostState()
-    }
-
-    val scope = rememberCoroutineScope()
 
     val modulos = listOf(
         Modulo(
@@ -95,9 +88,6 @@ fun HomeScreen(
                     Text("StockFlow")
                 }
             )
-        },
-        snackbarHost = {
-            SnackbarHost(snackbarHostState)
         }
     ) { paddingValues ->
 
@@ -109,7 +99,6 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
 
-            //mensagem de boas vindas
             item {
 
                 Column {
@@ -165,7 +154,7 @@ fun HomeScreen(
                     fontWeight = FontWeight.Bold
                 )
             }
-//pega os módulos do sistema
+
             items(modulos) { modulo ->
 
                 Card(
@@ -205,18 +194,12 @@ fun HomeScreen(
 
                         Button(
                             onClick = {
-
-                                if (modulo.nome == "Produtos") {
-
-                                    onOpenProdutos()
-
-                                } else {
-
-                                    scope.launch {
-                                        snackbarHostState.showSnackbar(
-                                            "${modulo.nome}: módulo em desenvolvimento."
-                                        )
-                                    }
+                                when (modulo.nome) {
+                                    "Produtos" -> onOpenProdutos()
+                                    "Categorias" -> onOpenCategorias()
+                                    "Fornecedores" -> onOpenFornecedores()
+                                    "Movimentações" -> onOpenMovimentacoes()
+                                    "Configurações" -> onOpenConfiguracoes()
                                 }
                             }
                         ) {
