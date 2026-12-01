@@ -1,29 +1,15 @@
 package com.example.stockflow.navigation
 
 import android.net.Uri
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.stockflow.ui.screens.login.LoginScreen
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.material3.Text
+import com.example.stockflow.ui.screens.home.HomeScreen
+import com.example.stockflow.ui.screens.produtos.ProdutosScreen
 
 @Composable
 fun NavGraph() {
@@ -35,6 +21,7 @@ fun NavGraph() {
         startDestination = "login"
     ) {
 
+        //rota do login
         composable("login") {
 
             LoginScreen(
@@ -43,7 +30,6 @@ fun NavGraph() {
                     navController.navigate(
                         "home/$id/${Uri.encode(nome)}"
                     ) {
-
                         popUpTo("login") {
                             inclusive = true
                         }
@@ -54,6 +40,7 @@ fun NavGraph() {
             )
         }
 
+        //rota da home
         composable(
             route = "home/{usuarioId}/{nomeUsuario}",
             arguments = listOf(
@@ -66,53 +53,40 @@ fun NavGraph() {
             )
         ) { backStackEntry ->
 
-            val usuarioId = backStackEntry.arguments
-                ?.getInt("usuarioId") ?: 0
+            val usuarioId =
+                backStackEntry.arguments?.getInt("usuarioId") ?: 0
 
-            val nomeUsuario = backStackEntry.arguments
-                ?.getString("nomeUsuario") ?: ""
+            val nomeUsuario =
+                backStackEntry.arguments?.getString("nomeUsuario") ?: ""
 
-            HomeScreenTemporaria(
+            HomeScreen(
+                nomeUsuario = nomeUsuario,
                 usuarioId = usuarioId,
-                nomeUsuario = nomeUsuario
+
+                onOpenProdutos = {
+                    navController.navigate("produtos")
+                },
+
+                onLogout = {
+                    navController.navigate("login") {
+                        popUpTo("home/{usuarioId}/{nomeUsuario}") {
+                            inclusive = true
+                        }
+
+                        launchSingleTop = true
+                    }
+                }
             )
         }
-    }
-}
 
-@Composable
-fun HomeScreenTemporaria(
-    usuarioId: Int,
-    nomeUsuario: String
-) {
+        //rota da pagina de produtos
+        composable("produtos") {
 
-    Column(
-        modifier = androidx.compose.ui.Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-
-        androidx.compose.material3.Text(
-            text = "Bem-vindo ao StockFlow!",
-            style = MaterialTheme.typography.headlineMedium
-        )
-
-        androidx.compose.foundation.layout.Spacer(
-            modifier = androidx.compose.ui.Modifier.height(16.dp)
-        )
-
-        androidx.compose.material3.Text(
-            text = "Olá, $nomeUsuario!"
-        )
-
-        androidx.compose.foundation.layout.Spacer(
-            modifier = androidx.compose.ui.Modifier.height(8.dp)
-        )
-
-        androidx.compose.material3.Text(
-            text = "ID do usuário: $usuarioId"
-        )
+            ProdutosScreen(
+                onVoltar = {
+                    navController.popBackStack()
+                }
+            )
+        }
     }
 }
